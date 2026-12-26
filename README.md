@@ -6,8 +6,8 @@ Its executable still has the debug info, so types, names, source files and lines
 Its source started as that of [the American release](https://github.com/lemiur/xgiii-usa-decomp), SLUS-20302 of 2001-08-03. 1,856 of the 1,946 functions have the same code there. The other 90 differ: this release has PAL pictures and films, runs at 50 pictures a second, takes the console's language and has
 no fonts for several scripts at once, and it lacks some repairs that the American one, eleven days younger, has. NOTES.md, "The two releases", has the list.
 
-**Progress: 1,934 of 1,946 functions** of the studio's own code compile to the original's bytes, 98.23% of 650,976 bytes: 1,065 of the game's 1,071 functions and 869 of the 875 in the studio's libraries. 90 of the 97 files with functions are
-complete, constants included. Twelve functions are open: `notes/open/` has the best version of each, and "Not done yet" below lists them.
+**Progress: 1,935 of 1,946 functions** of the studio's own code compile to the original's bytes, 98.23% of 650,976 bytes: 1,065 of the game's 1,071 functions and 870 of the 875 in the studio's libraries. 91 of the 97 files with functions are
+complete, constants included. Eleven functions are open: `notes/open/` has the best version of each, and "Not done yet" below lists them.
 
 NOTES.md says how the two releases differ, which odd forms the source has and why, which mistakes the original has, and what is still open.
 
@@ -30,7 +30,7 @@ This is an unofficial project, not connected with the game's developer or publis
    For another place, change "compilers" in `config/toolchain.json`, or set `HH_COMPILERS` in both Windows and WSL. The scripts are written for Windows and run the compilers in WSL, which starts SN's Windows programs as they are; plain Linux isn't tested.
 3. `python tools/extract.py`, then `python tools/build.py --types`: all 4,814 layout checks must pass.
 4. Build the C tools with the host `gcc` in WSL: `wsl.exe -e make -C tools`. They go to `build/bin/`.
-5. `python tools/compare.py` (about a minute) must say `1934 of 1946 functions match` and end with exit code 0, and `wsl.exe -e build/bin/rules` must report 0 [match] findings.
+5. `python tools/compare.py` (about a minute) must say `1935 of 1946 functions match` and end with exit code 0, and `wsl.exe -e build/bin/rules` must report 0 [match] findings.
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
@@ -108,22 +108,21 @@ They are the American release's. NOTES.md has the evidence from this executable.
 
 ## Is the comparison to be trusted?
 
-`build/bin/mutate` plants a mistake in every matching function and compares again. A round on this source (`mutate -s src -n 1 -r 50210`) planted 1,303 mistakes. 1,219 of them compiled, and 8 of these still matched. All were read, and none is a hole: they
-compile to the same code, or change the size of a local array within its padding. In another test each of the 15,467 addresses in the matching functions was changed in the original, one at a time. All but 92 were noticed, and in those the other address holds the
+`build/bin/mutate` plants a mistake in every matching function and compares again. A round on this source (`mutate -s src -n 1 -r 50210`) planted 1,298 mistakes. 1,232 of them compiled, and 3 of these still matched. All were read, and none is a hole: they
+compile to the same code, or change the size of a local array within its padding. In another test each of the 15,471 addresses in the matching functions was changed in the original, one at a time. All but 92 were noticed, and in those the other address holds the
 same value. NOTES.md, "Tests of the tools", has the details.
 
 The self-tests of the tools are in [Hard Hitter Tennis](https://github.com/lemiur/hard-hitter-tennis-decomp), where the tools come from.
 
 ## Not done yet
 
-- Twelve functions are open. All but FrontEndInit are open in the American release as well, with the same code and the same differences. NOTES.md, "The open functions", says what is known about each. The first three match only with a form that nothing in the executable shows.
+- Eleven functions are open. All but FrontEndInit are open in the American release as well, with the same code and the same differences. NOTES.md, "The open functions", says what is known about each. The first three match only with a form that nothing in the executable shows.
 
   | function | file | instructions that differ | why it is open |
   |---|---|---|---|
   | FETaskVolumeBGM | FRONTEND.c | 3 of 157 | it matches only if a member is `volatile`, and nothing in the game shows why it should be |
   | FrontEndInit | FRONTEND.c | 16 of 321 | only here: it matches only with an assignment without effect, and nothing shows which one it was |
   | FECurrentCupMovie | FRONTEND.c | 0 of 14 | it matches only with an `if` whose contents nobody can know |
-  | CardInit | CARD.c | 5 of 10 | a macro around its only call left nothing but a jump |
   | XGSfxTriggerPlay | XGSFX.c | 1 of 455 | the two operands of one sum are swapped |
   | ScriptSet | SCRIPT.c | 14 of 189 | two registers are swapped |
   | ScriptCopybackParameters | SCRIPT.c | 31 of 213 | two registers are swapped |

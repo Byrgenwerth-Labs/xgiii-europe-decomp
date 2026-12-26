@@ -18,9 +18,6 @@
 // The function behind the game's assert macro: UASSERT of include/library.h
 #define GAME_ASSERT "UAssert"
 
-// A colour in one word, whose bytes the game's macros index: R4 allows ((u8 *) &colour)[1] in a macro for this type only (AGENTS.md)
-#define GAME_COLOUR "sFeckColour"
-
 // The alignment of a type that has one of its own, or 0. No record says so: tools/extract.py (ALIGNED) has the evidence.
 static __attribute__((unused)) int game_alignment(const char *type)
 {

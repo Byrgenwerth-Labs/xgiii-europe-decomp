@@ -455,6 +455,30 @@ s32 ScriptFnBikeLap(sScriptParameters *pParams)
 
 /*
 ================
+ScriptFnBikeTotalTime
+
+Returns the sum of the bike's completed laps
+================
+*/
+s32 ScriptFnBikeTotalTime(sScriptParameters *pParams)
+{
+    sCycle *pCycle = (sCycle *) gScriptTriggerVar.ScriptInstance.pObject;
+    s32 lapsCompleted = gAIClass.raceAIBikeDetails[pCycle->cycleNum].lapNo;
+    s32 lapTime = 0;
+    s32 ival = 0;
+    s32 i = 0;
+
+    for (i = 0; i < lapsCompleted; i++) {
+        lapTime += gRiderStatsVar.riderStats[pCycle->cycleNum].lapTimes[i];
+    }
+
+    ival = lapTime;
+
+    return ival;
+}
+
+/*
+================
 ScriptFnBikeKills
 
 Not done in this version, always 0
@@ -2327,28 +2351,4 @@ s8 GetCameraNum(void)
     }
 
     return cameranum;
-}
-
-/*
-================
-ScriptFnBikeTotalTime
-
-Returns the sum of the bike's completed laps
-================
-*/
-s32 ScriptFnBikeTotalTime(sScriptParameters *pParams)
-{
-    sCycle *pCycle = (sCycle *) gScriptTriggerVar.ScriptInstance.pObject;
-    s32 lapsCompleted = gAIClass.raceAIBikeDetails[pCycle->cycleNum].lapNo;
-    s32 lapTime = 0;
-    s32 ival = 0;
-    s32 i = 0;
-
-    for (i = 0; i < lapsCompleted; i++) {
-        lapTime += gRiderStatsVar.riderStats[pCycle->cycleNum].lapTimes[i];
-    }
-
-    ival = lapTime;
-
-    return ival;
 }

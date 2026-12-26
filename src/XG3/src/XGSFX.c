@@ -449,7 +449,7 @@ s16 XGSfxPlay3D(s16 num, s16 vol, s16 pitch, sVec3 *pPos, u32 flags, f32 range)
         Vec3_NormCopy(&s_pos, &delta);
 
         if (delta.x == 0.0f && delta.y == 0.0f && delta.z == 0.0f) {
-            // BUG: without effect, whatever stood here: the panning is worked out below in any case. What is set here is a guess
+            // BUG: without effect, whatever was set here: it is worked out below in any case. That it was bLRPan is a guess
             bLRPan = 15;
         }
 

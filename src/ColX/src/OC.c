@@ -1394,6 +1394,66 @@ void OC_SortAllStaticObjects(void)
 
 /*
 ================
+OC_MergeSortStaticObjectsWithDynamics
+
+Merges the sorted ends of the boxes that don't move (gOverLapList3) and of those that do (gOverLapList2) into gOverLapList, and counts them together
+================
+*/
+void OC_MergeSortStaticObjectsWithDynamics(void)
+{
+    s32 i = 0;
+    s32 j = 0;
+    s32 k = 0;
+    s32 totalExtents = gNumSortedStaticExtents + gNumExtents;
+    sExtent **ppExtDest = gOverLapList;
+    sExtent **ppExtSrc = gOverLapList2;
+    sExtent **ppExtStatic = gOverLapList3;
+    s32 numStatic = gNumSortedStaticExtents;    // our name
+    s32 numDynamic = gNumExtents;               // our name
+
+    if (j >= numDynamic) {
+        while (k < totalExtents) {
+            ppExtDest[k++] = ppExtStatic[i++];
+        }
+
+        gNumExtents = totalExtents;
+        return;
+    }
+
+    if (i >= numStatic) {
+        while (k < totalExtents) {
+            ppExtDest[k++] = ppExtSrc[j++];
+        }
+
+        gNumExtents = totalExtents;
+        return;
+    }
+
+    while (k < totalExtents) {
+        if (ppExtStatic[i]->val > ppExtSrc[j]->val) {
+            ppExtDest[k++] = ppExtSrc[j++];
+            if (j >= numDynamic) {
+                while (k < totalExtents) {
+                    ppExtDest[k++] = ppExtStatic[i++];
+                }
+                break;
+            }
+        } else {
+            ppExtDest[k++] = ppExtStatic[i++];
+            if (i >= numStatic) {
+                while (k < totalExtents) {
+                    ppExtDest[k++] = ppExtSrc[j++];
+                }
+                break;
+            }
+        }
+    }
+
+    gNumExtents = totalExtents;
+}
+
+/*
+================
 OC_DeleteObjOpenList
 
 Takes the box whose greater end is pExt out of the list of open ones, which has the lesser ends
@@ -2194,64 +2254,4 @@ void OC_ProcessFuturePairs(tTime time)
 
     gSoftTime = false;
     gNumFuturePairs = 0;
-}
-
-/*
-================
-OC_MergeSortStaticObjectsWithDynamics
-
-Merges the sorted ends of the boxes that don't move (gOverLapList3) and of those that do (gOverLapList2) into gOverLapList, and counts them together
-================
-*/
-void OC_MergeSortStaticObjectsWithDynamics(void)
-{
-    s32 i = 0;
-    s32 j = 0;
-    s32 k = 0;
-    s32 totalExtents = gNumSortedStaticExtents + gNumExtents;
-    s32 numStatic = gNumSortedStaticExtents;    // our name
-    s32 numDynamic = gNumExtents;               // our name
-    sExtent **ppExtDest = gOverLapList;
-    sExtent **ppExtSrc = gOverLapList2;
-    sExtent **ppExtStatic = gOverLapList3;
-
-    if (j >= numDynamic) {
-        while (k < totalExtents) {
-            ppExtDest[k++] = ppExtStatic[i++];
-        }
-
-        gNumExtents = totalExtents;
-        return;
-    }
-
-    if (i >= numStatic) {
-        while (k < totalExtents) {
-            ppExtDest[k++] = ppExtSrc[j++];
-        }
-
-        gNumExtents = totalExtents;
-        return;
-    }
-
-    while (k < totalExtents) {
-        if (ppExtStatic[i]->val > ppExtSrc[j]->val) {
-            ppExtDest[k++] = ppExtSrc[j++];
-            if (j >= numDynamic) {
-                while (k < totalExtents) {
-                    ppExtDest[k++] = ppExtStatic[i++];
-                }
-                break;
-            }
-        } else {
-            ppExtDest[k++] = ppExtStatic[i++];
-            if (i >= numStatic) {
-                while (k < totalExtents) {
-                    ppExtDest[k++] = ppExtSrc[j++];
-                }
-                break;
-            }
-        }
-    }
-
-    gNumExtents = totalExtents;
 }

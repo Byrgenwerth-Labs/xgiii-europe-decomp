@@ -3934,7 +3934,7 @@ void VfxRenderLightList(s32 player)
                         curTex = (sTexMgr *) pG->pVfxRes->vfxTex[7];
                     }
 
-                    n = (s32) ((VfxVu0_random() - 1.0f) * 32767.0f);    // nothing reads it, and nothing shows what it was for
+                    n = (s32) ((VfxVu0_random() - 1.0f) * 32767.0f);    // nothing reads it
                     pSpr->pos = pLight->pos;
                     pSpr->scaleX = pSpr->scaleY = scale + (pLight->pulse >> 4);
                     pSpr->sinAngle = VfxSin(0);
@@ -3965,7 +3965,7 @@ void VfxRenderLightList(s32 player)
                         curTex = (sTexMgr *) pG->pVfxRes->vfxTex[8];
                     }
 
-                    n = (s32) ((VfxVu0_random() - 1.0f) * 32767.0f);    // nothing reads it, and nothing shows what it was for
+                    n = (s32) ((VfxVu0_random() - 1.0f) * 32767.0f);    // nothing reads it
                     pSpr->pos = pLight->pos;
                     pSpr->scaleX = pSpr->scaleY = scale + (pLight->pulse >> 4);
                     pSpr->sinAngle = VfxSin(0);
