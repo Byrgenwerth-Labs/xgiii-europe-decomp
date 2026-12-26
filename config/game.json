@@ -1,0 +1,6 @@
+{
+  "name": "XGIII: Extreme G Racing (Europe)",
+  "exe": "SLES_502.10",
+  "sha1": "25cc7b1f0695de70299780c39e22aef9cacad6b8",
+  "relatives": ["XGRA_SLUS_206.32.elf", "XGRA_SLES_000.00"]
+}
