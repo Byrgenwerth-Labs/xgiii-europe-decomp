@@ -12,7 +12,7 @@ XGIII - Extreme G Racing (Europe) (v1.02), PlayStation 2, SLES-50210, 2001-07-23
 | open | 11 | 11,508 |
 
 - The game's own code (`XG3`, `control`): 1,065 of 1,071 functions (396,976 of 402,300 bytes). The studio's libraries: 870 of 875 (242,492 of 248,676 bytes). 91 of the 97 files with functions are complete, constants included.
-- Left out: zlib (29 functions), everything without debug info of the game's compiler (Sony's libraries, the C library, the compiler's), the programs of the vector units, and two files without functions or variables, whose names aren't recorded
+- zlib (29 functions, 13,052 bytes) is in `named/`, the programs of the vector units in `vu/`. Left out: everything without debug info of the game's compiler (Sony's libraries, the C library, the compiler's), and two files without functions or variables, whose names aren't recorded
   (their places are 0x13130C, probably TEAM.c, and 0x15C574). QTN.c has only data; its name is ours, as no record has it.
 - `build.py --types`: 4,814 of 4,814 size and offset checks pass. `compare.py` ends with exit code 0. `rules`: no [match] finding, 83 advisories.
 

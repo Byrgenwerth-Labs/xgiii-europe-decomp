@@ -2,35 +2,6 @@ address,size,name,file,what
 0x00100008,160,_start,,"Sony, C library, GCC"
 0x001000A8,8,_exit,,"Sony, C library, GCC"
 0x001000B0,8,_root,,"Sony, C library, GCC"
-0x00195B70,160,uncompress,UNCOMPR.c,zlib
-0x00195C10,92,inflateReset,INFLATE.c,zlib
-0x00195C70,108,inflateEnd,INFLATE.c,zlib
-0x00195CE0,328,inflateInit2_,INFLATE.c,zlib
-0x00195E28,36,inflateInit_,INFLATE.c,zlib
-0x00195E50,1256,inflate,INFLATE.c,zlib
-0x00196338,200,inflateSetDictionary,INFLATE.c,zlib
-0x00196400,304,inflateSync,INFLATE.c,zlib
-0x00196530,64,inflateSyncPoint,INFLATE.c,zlib
-0x00196570,12,zlibVersion,ZUTIL.c,zlib
-0x00196580,32,zError,ZUTIL.c,zlib
-0x001965A0,44,zcalloc,ZUTIL.c,zlib
-0x001965D0,32,zcfree,ZUTIL.c,zlib
-0x001965F0,412,adler32,ADLER32.c,zlib
-0x00196790,176,inflate_blocks_reset,INFBLOCK.c,zlib
-0x00196840,228,inflate_blocks_new,INFBLOCK.c,zlib
-0x00196928,3196,inflate_blocks,INFBLOCK.c,zlib
-0x001975A8,104,inflate_blocks_free,INFBLOCK.c,zlib
-0x00197610,68,inflate_set_dictionary,INFBLOCK.c,zlib
-0x00197658,16,inflate_blocks_sync_point,INFBLOCK.c,zlib
-0x00197668,112,inflate_codes_new,INFCODES.c,zlib
-0x001976D8,2124,inflate_codes,INFCODES.c,zlib
-0x00197F28,40,inflate_codes_free,INFCODES.c,zlib
-0x00197F50,1140,inflate_fast,INFFAST.c,zlib
-0x001983C8,1600,huft_build,INFTREES.c,zlib
-0x00198A08,256,inflate_trees_bits,INFTREES.c,zlib
-0x00198B08,496,inflate_trees_dynamic,INFTREES.c,zlib
-0x00198CF8,48,inflate_trees_fixed,INFTREES.c,zlib
-0x00198D28,368,inflate_flush,INFUTIL.c,zlib
 0x001A3208,84,__do_global_dtors,,"Sony, C library, GCC"
 0x001A3260,176,__do_global_ctors,,"Sony, C library, GCC"
 0x001A3310,32,__main,,"Sony, C library, GCC"
