@@ -130,8 +130,9 @@ The map and the figures count the code that this project decompiles: 650,976 of 
 |---|---|---|---|
 | Libraries that come with the tools: Sony's, the C library, GCC's | 883 | 162,376 | part of every PS2 game |
 | zlib | 29 | 13,052 | public source |
-| Programs for the vector units |  | 70,864 | **not decompiled**; not C |
 | Without a name: the space between functions, and small pieces of the libraries |  | 5,488 |  |
+
+The programs for the vector units, 70,864 bytes, are here: 7 files in [`vu/`](vu), in the language of Sony's assembler. `python tools/vu.py check orig/SLES_502.10 vu` compares them with the original, and all are identical. The figures don't count them.
 
 [`config/left_out.csv`](config/left_out.csv) names every function of it.
 
